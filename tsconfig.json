@@ -3,6 +3,11 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "boton-contador": [
+        "./dist/boton-contador"
+      ]
+    },
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -22,5 +27,19 @@
     "typeCheckHostBindings": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/boton-contador/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/boton-contador/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/prueba/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/prueba/tsconfig.spec.json"
+    }
+  ]
 }

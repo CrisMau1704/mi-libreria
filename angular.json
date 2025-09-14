@@ -3,5 +3,123 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
+    "boton-contador": {
+      "projectType": "library",
+      "root": "projects/boton-contador",
+      "sourceRoot": "projects/boton-contador/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/boton-contador/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/boton-contador/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/boton-contador/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "prueba": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/prueba",
+      "sourceRoot": "projects/prueba/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/prueba/src/main.ts",
+            "tsConfig": "projects/prueba/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/prueba/public"
+              }
+            ],
+            "styles": [
+              "projects/prueba/src/styles.scss"
+            ],
+            "server": "projects/prueba/src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "projects/prueba/src/server.ts"
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "prueba:build:production"
+            },
+            "development": {
+              "buildTarget": "prueba:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/prueba/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/prueba/public"
+              }
+            ],
+            "styles": [
+              "projects/prueba/src/styles.scss"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "7c9996c0-eb9e-4301-a8b0-67dc78464aed"
   }
 }
